@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "roles": {
+    "base": "Base project",
+    "code": "Code ported",
+    "design": "Design adapted",
+    "prior-art": "Prior art",
+    "library": "Library",
+    "assets": "Assets",
+    "idea": "Idea",
+    "request": "Requested",
+    "report": "Reported"
+  },
+  "entries": [
+    {
+      "feature": "Artemis, the app Super Artemis is built on, and the Apollo host",
+      "role": "base",
+      "people": [{ "handle": "ClassicOldSong", "name": "Yukino Song" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android", "url": "https://github.com/ClassicOldSong/moonlight-android" },
+        { "label": "ClassicOldSong/Apollo", "url": "https://github.com/ClassicOldSong/Apollo" }
+      ]
+    },
+    {
+      "feature": "Moonlight, the GameStream client and core library Artemis is built on",
+      "role": "base",
+      "people": [{ "handle": "cgutman", "name": "Cameron Gutman" }],
+      "links": [
+        { "label": "moonlight-stream/moonlight-android", "url": "https://github.com/moonlight-stream/moonlight-android" },
+        { "label": "moonlight-stream/moonlight-common-c", "url": "https://github.com/moonlight-stream/moonlight-common-c" }
+      ]
+    },
+    {
+      "feature": "Microphone streaming to the host (client, native core and Apollo host side)",
+      "role": "code",
+      "people": [{ "handle": "logabell", "name": "Logan Abell" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#537", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/537" },
+        { "label": "ClassicOldSong/moonlight-common-c#1", "url": "https://github.com/ClassicOldSong/moonlight-common-c/pull/1" },
+        { "label": "ClassicOldSong/Apollo#1428", "url": "https://github.com/ClassicOldSong/Apollo/pull/1428" }
+      ]
+    },
+    {
+      "feature": "Microphone state at stream start (off, on, follow last state)",
+      "role": "design",
+      "people": [{ "handle": "Yundi339" }],
+      "links": [
+        { "label": "qiin2333/moonlight-vplus#639", "url": "https://github.com/qiin2333/moonlight-vplus/pull/639" }
+      ]
+    },
+    {
+      "feature": "In-stream microphone toggle action",
+      "role": "design",
+      "people": [{ "handle": "ShadowLemoon" }],
+      "links": [
+        { "label": "qiin2333/moonlight-vplus#314", "url": "https://github.com/qiin2333/moonlight-vplus/pull/314" }
+      ]
+    },
+    {
+      "feature": "Windows touchpad swipes on 3 and 4 fingers (Task View, desktop, app and desktop switching)",
+      "role": "prior-art",
+      "people": [{ "handle": "Lian-CrescentMoon" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#608", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/608" }
+      ]
+    },
+    {
+      "feature": "Microphone redirection in Moonlight V+",
+      "role": "prior-art",
+      "people": [{ "handle": "qiin2333" }],
+      "links": [
+        { "label": "qiin2333/moonlight-vplus#20", "url": "https://github.com/qiin2333/moonlight-vplus/pull/20" }
+      ]
+    },
+    {
+      "feature": "Stylus (S Pen) isolation from the handwriting keyboard",
+      "role": "code",
+      "people": [{ "handle": "Yundi339" }],
+      "links": [
+        { "label": "qiin2333/moonlight-vplus#634", "url": "https://github.com/qiin2333/moonlight-vplus/pull/634" }
+      ]
+    },
+    {
+      "feature": "Low-latency decoder parameter after decoder start",
+      "role": "code",
+      "people": [{ "handle": "derflacco" }],
+      "links": [
+        { "label": "derflacco/moonlight-android@d8f6f62", "url": "https://github.com/derflacco/moonlight-android/commit/d8f6f620b1f7569ff1f80b2514eafda1e28d6858" }
+      ]
+    },
+    {
+      "feature": "Mouse emulation kept across controller device changes (same symptom found and fixed in their fork)",
+      "role": "code",
+      "people": [{ "handle": "ThrowStuff" }],
+      "links": [
+        { "label": "derflacco/moonlight-android#41", "url": "https://github.com/derflacco/moonlight-android/pull/41" }
+      ]
+    },
+    {
+      "feature": "Network drop grace period (configurable control stream timeout)",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "MikalaiKryvusha/moonlight-common-c@25ffe75", "url": "https://github.com/MikalaiKryvusha/moonlight-common-c/commit/25ffe75ad655d6404bf326ab9e30009161aa1fa1" },
+        { "label": "MikalaiKryvusha/KAST@b277878", "url": "https://github.com/MikalaiKryvusha/KAST/commit/b277878cd1ae6cfb48bd96538951dfa194c3314f" }
+      ]
+    },
+    {
+      "feature": "Complete Russian translation and the Android 13 app language fix",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis pull request 8", "url": "https://github.com/Arora-Sir/Super-Artemis/pull/8" },
+        { "label": "Super-Artemis issue 3", "url": "https://github.com/Arora-Sir/Super-Artemis/issues/3" },
+        { "label": "Super-Artemis issue 6", "url": "https://github.com/Arora-Sir/Super-Artemis/issues/6" }
+      ]
+    },
+    {
+      "feature": "Move profiles up and down in the Profiles list",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis pull request 10", "url": "https://github.com/Arora-Sir/Super-Artemis/pull/10" },
+        { "label": "Super-Artemis issue 4", "url": "https://github.com/Arora-Sir/Super-Artemis/issues/4" }
+      ]
+    },
+    {
+      "feature": "Network drop label over the last frame",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis pull request 11", "url": "https://github.com/Arora-Sir/Super-Artemis/pull/11" },
+        { "label": "Super-Artemis issue 7", "url": "https://github.com/Arora-Sir/Super-Artemis/issues/7" }
+      ]
+    },
+    {
+      "feature": "Minus, number field and plus in slider dialogs",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis pull request 13", "url": "https://github.com/Arora-Sir/Super-Artemis/pull/13" }
+      ]
+    },
+    {
+      "feature": "Slider bar side insets in preference dialogs",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis pull request 15", "url": "https://github.com/Arora-Sir/Super-Artemis/pull/15" }
+      ]
+    },
+    {
+      "feature": "Custom Resolution dialog with aspect ratios and labelled stops",
+      "role": "code",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis pull request 16", "url": "https://github.com/Arora-Sir/Super-Artemis/pull/16" },
+        { "label": "Super-Artemis issue 14", "url": "https://github.com/Arora-Sir/Super-Artemis/issues/14" }
+      ]
+    },
+    {
+      "feature": "A profile that new profiles start from",
+      "role": "idea",
+      "people": [{ "handle": "MikalaiKryvusha", "name": "Mikalai Kryvusha" }],
+      "links": [
+        { "label": "Super-Artemis issue 5", "url": "https://github.com/Arora-Sir/Super-Artemis/issues/5" }
+      ]
+    },
+    {
+      "feature": "Settings search",
+      "role": "library",
+      "people": [{ "handle": "ByteHamster", "name": "Hans-Peter Lehmann" }],
+      "links": [
+        { "label": "ByteHamster/SearchPreference", "url": "https://github.com/ByteHamster/SearchPreference" }
+      ]
+    },
+    {
+      "feature": "Large touch targets for menu tiles",
+      "role": "idea",
+      "people": [{ "handle": "Rafael-CN", "name": "Rafael" }],
+      "links": [
+        { "label": "Rafael-CN/VibeArtemis@600a068", "url": "https://github.com/Rafael-CN/VibeArtemis/commit/600a068a6cfff40ea6dcf3e50737df3bd652b105" }
+      ]
+    },
+    {
+      "feature": "Menu and action icons (Material Symbols, Apache License 2.0)",
+      "role": "assets",
+      "people": [],
+      "links": [
+        { "label": "google/material-design-icons", "url": "https://github.com/google/material-design-icons" }
+      ]
+    },
+    {
+      "feature": "Brand icons for the developer links, from Primer Octicons (MIT), Bootstrap Icons (MIT) and Simple Icons (CC0)",
+      "role": "assets",
+      "people": [
+        { "handle": "primer", "name": "Primer" },
+        { "handle": "twbs", "name": "Bootstrap" },
+        { "handle": "simple-icons", "name": "Simple Icons" }
+      ],
+      "links": [
+        { "label": "primer/octicons", "url": "https://github.com/primer/octicons" },
+        { "label": "twbs/icons", "url": "https://github.com/twbs/icons" },
+        { "label": "simple-icons/simple-icons", "url": "https://github.com/simple-icons/simple-icons" }
+      ]
+    },
+    {
+      "feature": "Reorderable Quick Menu and floating buttons",
+      "role": "request",
+      "people": [{ "handle": "Sx1Fl0NdqlkM6N4s2pswXKUI0k9FKTaOckLbNXu" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#241", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/241" }
+      ]
+    },
+    {
+      "feature": "Quick Menu modes",
+      "role": "request",
+      "people": [{ "handle": "r0l1ka" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#146", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/146" }
+      ]
+    },
+    {
+      "feature": "Microphone support",
+      "role": "request",
+      "people": [{ "handle": "jackson00w" }, { "handle": "Moby812" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#582", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/582" },
+        { "label": "ClassicOldSong/moonlight-android#403", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/403" }
+      ]
+    },
+    {
+      "feature": "Custom keys recorded in the app, with names and icons",
+      "role": "request",
+      "people": [{ "handle": "Senjar" }, { "handle": "Sx1Fl0NdqlkM6N4s2pswXKUI0k9FKTaOckLbNXu" }, { "handle": "loudcricketts" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#348", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/348" },
+        { "label": "ClassicOldSong/moonlight-android#243", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/243" },
+        { "label": "ClassicOldSong/moonlight-android#239", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/239" }
+      ]
+    },
+    {
+      "feature": "Duplicate keys as separate custom keys",
+      "role": "request",
+      "people": [{ "handle": "voguelike" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#521", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/521" }
+      ]
+    },
+    {
+      "feature": "Configurable 3, 4 and 5-finger taps and double taps, with Nothing passing taps to the PC",
+      "role": "report",
+      "people": [{ "handle": "funkholio" }, { "handle": "junoxxx67" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#540", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/540" },
+        { "label": "ClassicOldSong/moonlight-android#470", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/470" }
+      ]
+    },
+    {
+      "feature": "Middle mouse click as a gesture action",
+      "role": "idea",
+      "people": [{ "handle": "wefcdse" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#409", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/409" },
+        { "label": "ClassicOldSong/moonlight-android@16d218341", "url": "https://github.com/ClassicOldSong/moonlight-android/commit/16d218341663c5ce1e61e742a96e695ba39db523" }
+      ]
+    },
+    {
+      "feature": "On-screen control layouts carried in the backup file and restored on any device",
+      "role": "request",
+      "people": [{ "handle": "bonelag" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#238", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/238" }
+      ]
+    },
+    {
+      "feature": "Resume when reopened and connect to the last PC on app start",
+      "role": "request",
+      "people": [{ "handle": "webibi" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#159", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/159" }
+      ]
+    },
+    {
+      "feature": "Material You app style with color schemes",
+      "role": "request",
+      "people": [{ "handle": "xDoge26" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#358", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/358" },
+        { "label": "ClassicOldSong/moonlight-android#394", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/394" }
+      ]
+    },
+    {
+      "feature": "Frame pacing setting honoured again, no frame-dropping drain loop, refresh rate tracked during the stream",
+      "role": "code",
+      "people": [{ "handle": "coroiu" }],
+      "links": [
+        { "label": "coroiu/twilight-android@a3d872503", "url": "https://github.com/coroiu/twilight-android/commit/a3d872503534f731c85331fa6e72e249773d2eb7" },
+        { "label": "coroiu/twilight-android@e34cf77c5", "url": "https://github.com/coroiu/twilight-android/commit/e34cf77c5ea2a925e1cbc3bf6c1be26966f36410" },
+        { "label": "coroiu/twilight-android@98298aa6e", "url": "https://github.com/coroiu/twilight-android/commit/98298aa6ec56645f9096ebf85b9d599e20c25b49" },
+        { "label": "ClassicOldSong/moonlight-android#416", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/416" },
+        { "label": "ClassicOldSong/moonlight-android#415", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/415" },
+        { "label": "ClassicOldSong/moonlight-android#376", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/376" }
+      ]
+    },
+    {
+      "feature": "Surface frame rate and fixed size hack removed",
+      "role": "code",
+      "people": [{ "handle": "derflacco" }],
+      "links": [
+        { "label": "derflacco/moonlight-android@e3eaf4939", "url": "https://github.com/derflacco/moonlight-android/commit/e3eaf49395f3ab7db63d2a1ebd2272e6d9c0c9e2" },
+        { "label": "derflacco/moonlight-android@5c0d3981a", "url": "https://github.com/derflacco/moonlight-android/commit/5c0d3981aee27d29b7a8334aa4727a50ded432a8" },
+        { "label": "ClassicOldSong/moonlight-android#443", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/443" }
+      ]
+    },
+    {
+      "feature": "Decoder setup hang guard, audio effects setting, private key kept out of Android backups, poster provider path checks",
+      "role": "code",
+      "people": [{ "handle": "Rafael-CN" }],
+      "links": [
+        { "label": "Rafael-CN/VibeArtemis@a502acb23", "url": "https://github.com/Rafael-CN/VibeArtemis/commit/a502acb23982841e176d4ddffcbdab852aff78db" }
+      ]
+    },
+    {
+      "feature": "Joy-Con fix setting applies again",
+      "role": "code",
+      "people": [{ "handle": "CoolRobloxDeveloper" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#570", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/570" },
+        { "label": "ClassicOldSong/moonlight-android#450", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/450" }
+      ]
+    },
+    {
+      "feature": "4K streams keep the current display mode",
+      "role": "code",
+      "people": [{ "handle": "Mad-Melon" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#601", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/601" },
+        { "label": "ClassicOldSong/moonlight-android#505", "url": "https://github.com/ClassicOldSong/moonlight-android/issues/505" }
+      ]
+    },
+    {
+      "feature": "Print Screen key and Samsung keyboard cover screenshot key",
+      "role": "code",
+      "people": [{ "handle": "Lian-CrescentMoon" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#606", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/606" }
+      ]
+    },
+    {
+      "feature": "Samsung keyboard cover touchpad capture on demand",
+      "role": "code",
+      "people": [{ "handle": "Lian-CrescentMoon" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#607", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/607" }
+      ]
+    },
+    {
+      "feature": "Configurable controller rumble rate limiting",
+      "role": "code",
+      "people": [{ "handle": "KillianG" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#587", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/587" }
+      ]
+    },
+    {
+      "feature": "Skip KEY_LOW_LATENCY and HEVC RFI on Amlogic C2 decoder",
+      "role": "code",
+      "people": [{ "handle": "JustinZeus" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#603", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/603" }
+      ]
+    },
+    {
+      "feature": "PowerA Pro controller support",
+      "role": "code",
+      "people": [{ "handle": "CoolRobloxDeveloper" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#571", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/571" }
+      ]
+    },
+    {
+      "feature": "Japanese IME keys on physical keyboards",
+      "role": "code",
+      "people": [{ "handle": "ah-kun" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-android#584", "url": "https://github.com/ClassicOldSong/moonlight-android/pull/584" }
+      ]
+    },
+    {
+      "feature": "No crash with vendor keyboards that report out-of-range key codes",
+      "role": "code",
+      "people": [{ "handle": "qiin2333" }],
+      "links": [
+        { "label": "qiin2333/moonlight-vplus#591", "url": "https://github.com/qiin2333/moonlight-vplus/pull/591" }
+      ]
+    },
+    {
+      "feature": "Adding a PC from an art:// pairing link works on slow networks",
+      "role": "code",
+      "people": [{ "handle": "Swanand01" }],
+      "links": [
+        { "label": "Swanand01/moonlight-android@350a7461c", "url": "https://github.com/Swanand01/moonlight-android/commit/350a7461c3120f7b74b454c3fa3e5ac1be9005ba" }
+      ]
+    },
+    {
+      "feature": "Controller LED, rumble and keyboard fixes from Moonlight 12.2",
+      "role": "code",
+      "people": [{ "handle": "cgutman" }, { "handle": "T2Fat2Fly" }, { "handle": "bladeoner" }, { "handle": "ReenigneArcher" }],
+      "links": [
+        { "label": "moonlight-stream/moonlight-android@abde6021e", "url": "https://github.com/moonlight-stream/moonlight-android/commit/abde6021e83e4689fcbd3872afb86998aff16f2f" },
+        { "label": "moonlight-stream/moonlight-android#1454", "url": "https://github.com/moonlight-stream/moonlight-android/pull/1454" },
+        { "label": "moonlight-stream/moonlight-android@280454fdb", "url": "https://github.com/moonlight-stream/moonlight-android/commit/280454fdb018bbeff3dbac4b54dccef524a11f92" },
+        { "label": "moonlight-stream/moonlight-android#1582", "url": "https://github.com/moonlight-stream/moonlight-android/pull/1582" },
+        { "label": "moonlight-stream/moonlight-android@8974dcda6", "url": "https://github.com/moonlight-stream/moonlight-android/commit/8974dcda6e448a0abb9281af4349aa4f992f6743" }
+      ]
+    },
+    {
+      "feature": "Video loss recovery, RTT and leak fixes and RTSP hardening in moonlight-common-c",
+      "role": "code",
+      "people": [{ "handle": "cgutman" }, { "handle": "foxirain" }, { "handle": "JustinZeus" }],
+      "links": [
+        { "label": "ClassicOldSong/moonlight-common-c#2", "url": "https://github.com/ClassicOldSong/moonlight-common-c/pull/2" },
+        { "label": "moonlight-stream/moonlight-common-c@d85371cd8", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/d85371cd8cb6304e66ef90a02e2e1609a8621906" },
+        { "label": "moonlight-stream/moonlight-common-c@20c05eda6", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/20c05eda6a0d410d84fe97a3a79d04fb70609d48" },
+        { "label": "moonlight-stream/moonlight-common-c@7b026e77b", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/7b026e77be62175104640e7e722b758df6d3d0d7" }
+      ]
+    },
+    {
+      "feature": "Bounded video frame reassembly, a locked POSIX event clear, one audio socket close, a clean reset for each new stream and queue shutdown leak fixes in moonlight-common-c",
+      "role": "code",
+      "people": [{ "handle": "repparw", "name": "Ulises Britos" }, { "handle": "cgutman" }],
+      "links": [
+        { "label": "moonlight-stream/moonlight-common-c#169", "url": "https://github.com/moonlight-stream/moonlight-common-c/pull/169" },
+        { "label": "moonlight-stream/moonlight-common-c#172", "url": "https://github.com/moonlight-stream/moonlight-common-c/pull/172" },
+        { "label": "moonlight-stream/moonlight-common-c@4aa7ea4e8", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/4aa7ea4e8459a8cacd1867a3cf8c08405b1809cd" },
+        { "label": "moonlight-stream/moonlight-common-c@3387805de", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/3387805debc1d6ce4acc9c5c8d7f2bf53137884f" },
+        { "label": "moonlight-stream/moonlight-common-c@0b4a44d19", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/0b4a44d19c9e97480b069db91cb7abd168af2097" },
+        { "label": "moonlight-stream/moonlight-common-c@348d5d1e3", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/348d5d1e32032fefb87c3e32f6ad8240611ea0fe" }
+      ]
+    },
+    {
+      "feature": "ARM64 AES detection from the kernel hardware capability, so the stream picks encryption by what the CPU really supports",
+      "role": "code",
+      "people": [{ "handle": "Yundi339" }],
+      "links": [
+        { "label": "qiin2333/moonlight-vplus#835", "url": "https://github.com/qiin2333/moonlight-vplus/pull/835" },
+        { "label": "qiin2333/moonlight-vplus@6c58f7a76", "url": "https://github.com/qiin2333/moonlight-vplus/commit/6c58f7a76d8b6d8587d3b40327f96747f5041bad" }
+      ]
+    },
+    {
+      "feature": "IPv6 subnet mask fix, invalid mouse motion type check, ENet batching for mouse and UTF-8 input, waking every waiter of a queue or event, and a round trip time data race fix in moonlight-common-c",
+      "role": "code",
+      "people": [{ "handle": "cgutman" }],
+      "links": [
+        { "label": "moonlight-stream/moonlight-common-c@dc09c9f2e", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/dc09c9f2e8e90075c331796ae601147701839e75" },
+        { "label": "moonlight-stream/moonlight-common-c@f0df33caf", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/f0df33caf8239b8bfff566f6fdc62d99ea79b37c" },
+        { "label": "moonlight-stream/moonlight-common-c@d5b38a3ac", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/d5b38a3ac63927a11bebd8337df024f11eba34d5" },
+        { "label": "moonlight-stream/moonlight-common-c@eac4c469c", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/eac4c469c755dc4fcf6c4bac12e17c0d78881fb7" },
+        { "label": "moonlight-stream/moonlight-common-c@a0262e78e", "url": "https://github.com/moonlight-stream/moonlight-common-c/commit/a0262e78ebe493585729820b423d6a79043e413f" }
+      ]
+    }
+  ]
+}

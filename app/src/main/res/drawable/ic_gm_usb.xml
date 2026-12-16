@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Outlined "usb" (Apache License 2.0) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?android:attr/textColorPrimary"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M440-80v-170q-72-12-121-67t-49-133v-70q-26-11-43-34.5T210-610q0-38 26.5-64.5T300-701q38 0 64.5 26.5T391-610q0 32-17.5 55.5T330-520v70q0 46 32 78t78 32v-360h-80l120-160 120 160h-80v360q46 0 78-32t32-78v-70h-60v-180h180v180h-60v70q0 78-49 133t-121 67v170h-80Z" />
+    </group>
+</vector>

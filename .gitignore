@@ -1,0 +1,83 @@
+# built application files
+*.apk
+*.ap_
+*.aab
+output.json
+output-metadata.json
+out/
+baselineProfiles/
+
+# files for the dex VM
+*.dex
+
+# Java class files
+*.class
+
+# generated files
+bin/
+gen/
+
+# Local configuration file (sdk path, etc)
+local.properties
+key/
+
+# Windows thumbnail db
+Thumbs.db
+
+# OSX files
+.DS_Store
+
+# Eclipse project files
+.classpath
+.project
+
+# Android Studio
+.idea
+#.idea/workspace.xml - remove # and delete .idea if it better suit your needs.
+.gradle
+build/
+*.iml
+
+# Compiled JNI libraries folder
+**/jniLibs
+app/.externalNativeBuild/
+
+# NDK stuff
+.cxx/
+
+# agent files
+AGENTS.md
+.agents/
+# Release signing keys (never commit)
+*.jks
+*.keystore
+
+# local working notes (handoffs, roadmaps, scratch), never published
+HANDOFF.md
+FUTURE_WORK.md
+PROJECT_TRACKER.md
+*.local.md
+.claude/
+
+# local diagnostic logs, device dumps, and traces
+*.log
+logs/
+docs/logs/
+
+# local test captures, personal device screenshots, and visual assets
+docs/images/
+docs/screenshots/
+
+# local bug dossiers and scratchpads
+bugs/
+scratch/
+temp/
+tmp/
+*.tmp
+*.bak
+
+# device test kit artifacts
+backup.tar
+ui.xml
+ui_*.xml
+inject.dex

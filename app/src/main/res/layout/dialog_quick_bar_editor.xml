@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick-action bar editor: the set, a screen preview of its bars, the selected bar's anchor, grid and offset, then its items -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/quick_bar_panes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+
+        <LinearLayout
+            android:id="@+id/quick_bar_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="12dp"
+                    android:text="@string/quick_bar_set_label"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.SectionLabel" />
+
+                <TextView
+                    android:id="@+id/quick_bar_set"
+                    style="@style/SuperArtemis.Segment"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:singleLine="true" />
+
+                <ImageButton
+                    android:id="@+id/quick_bar_set_menu"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginLeft="4dp"
+                    android:background="@drawable/bg_button_text"
+                    android:contentDescription="@string/quick_bar_set_options"
+                    android:src="@drawable/ic_sa_more_horiz"
+                    android:tint="?attr/saOnSurfaceVariant" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/quick_bar_preview"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/sa_quick_bar_preview_height"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_preview_screen"
+                android:padding="4dp" />
+
+            <!-- The look of every bar. It is chosen here so the preview above shows it, and Save applies it -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/title_quick_bar_style"
+                android:textAppearance="@style/TextAppearance.SuperArtemis.SectionLabel" />
+
+            <!-- One fixed height for all three, so a label on two lines is never taller or clipped compared with its neighbours -->
+            <LinearLayout
+                android:id="@+id/quick_bar_style_row"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/quick_bar_style_rail"
+                    style="@style/SuperArtemis.Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginRight="6dp"
+                    android:maxLines="2"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:textSize="13sp"
+                    android:text="@string/quick_bar_style_rail" />
+
+                <TextView
+                    android:id="@+id/quick_bar_style_round"
+                    style="@style/SuperArtemis.Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginRight="6dp"
+                    android:maxLines="2"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:textSize="13sp"
+                    android:text="@string/quick_bar_style_round" />
+
+                <TextView
+                    android:id="@+id/quick_bar_style_handle"
+                    style="@style/SuperArtemis.Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:maxLines="2"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:textSize="13sp"
+                    android:text="@string/quick_bar_style_handle" />
+            </LinearLayout>
+
+            <!-- Dimming and hiding when idle are the other half of how the bars look, so their dialog opens from here -->
+            <LinearLayout
+                android:id="@+id/quick_bar_idle_host"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <com.limelight.ui.FlowRow
+                android:id="@+id/quick_bar_bars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:rowGap="0dp" />
+
+            <LinearLayout
+                android:id="@+id/quick_bar_bar_controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/quick_bar_anchor"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.SectionLabel" />
+
+                <LinearLayout
+                    android:id="@+id/quick_bar_anchor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/quick_bar_fill"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.SectionLabel" />
+
+                <!-- Lines run across the screen as rows, or down the screen as columns -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/quick_bar_fill_across"
+                        style="@style/SuperArtemis.Segment"
+                        android:layout_marginRight="8dp"
+                        android:text="@string/quick_bar_fill_across" />
+
+                    <TextView
+                        android:id="@+id/quick_bar_fill_down"
+                        style="@style/SuperArtemis.Segment"
+                        android:text="@string/quick_bar_fill_down" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/quick_bar_rows_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.BodyMedium" />
+
+                <SeekBar
+                    android:id="@+id/quick_bar_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:max="19" />
+
+                <!-- What fits on this screen, with one tap choices, so nobody has to guess a number that stays on screen -->
+                <TextView
+                    android:id="@+id/quick_bar_fit_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.BodySmall" />
+
+                <com.limelight.ui.FlowRow
+                    android:id="@+id/quick_bar_fit_presets"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="8dp"
+                    app:rowGap="0dp" />
+
+
+                <TextView
+                    android:id="@+id/quick_bar_offset_x_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.BodyMedium" />
+
+                <SeekBar
+                    android:id="@+id/quick_bar_offset_x"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:max="200" />
+
+                <TextView
+                    android:id="@+id/quick_bar_offset_y_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SuperArtemis.BodyMedium" />
+
+                <SeekBar
+                    android:id="@+id/quick_bar_offset_y"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:max="200" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/quick_bar_reset_offset"
+                        style="@style/Widget.SuperArtemis.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quick_bar_reset_offset" />
+
+                    <Button
+                        android:id="@+id/quick_bar_remove_bar"
+                        style="@style/Widget.SuperArtemis.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:text="@string/quick_bar_remove_bar" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/quick_bar_editor_hint"
+                android:textAppearance="@style/TextAppearance.SuperArtemis.BodySmall" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/quick_bar_items_pane"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- The label on its own line, then Add key or flow and Find, which wrap under each other on a narrow screen, so the list below ends in its own edge instead of a button with a divider line on top -->
+            <TextView
+                android:id="@+id/quick_bar_items_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textAppearance="@style/TextAppearance.SuperArtemis.SectionLabel" />
+
+            <com.limelight.ui.FlowRow
+                android:id="@+id/quick_bar_items_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:rowGap="0dp" />
+
+            <FrameLayout
+                android:id="@+id/quick_bar_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
