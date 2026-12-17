@@ -187,16 +187,116 @@ public class StreamContainer extends FrameLayout implements SurfaceHolder.Callba
         if (!commitTextEnabled) {
             return super.onCreateInputConnection(outAttrs);
         }
-        outAttrs.inputType = android.text.InputType.TYPE_CLASS_TEXT;
-        outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI;
-        return new BaseInputConnection(this, false) {
+        // Full text editor attributes matching EditText so keyboards like Microsoft SwiftKey
+        // keep their top toolbar (clipboard/predictions/copy-paste) visible
+        outAttrs.inputType = android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | android.text.InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
+                | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES;
+        outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI
+                | EditorInfo.IME_FLAG_NO_FULLSCREEN;
+        outAttrs.initialSelStart = 0;
+        outAttrs.initialSelEnd = 0;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            outAttrs.setInitialSurroundingText("");
+        }
+        return new BaseInputConnection(this, true) {
+            private String composingText = "";
+
+            {
+                android.text.Editable ed = getEditable();
+                if (ed != null) {
+                    android.text.Selection.setSelection(ed, ed.length());
+                }
+            }
+
+            private void sendDiff(String oldText, String newText) {
+                if (mInputCallbacks == null) return;
+                int common = 0;
+                int maxCommon = Math.min(oldText.length(), newText.length());
+                while (common < maxCommon && oldText.charAt(common) == newText.charAt(common)) {
+                    common++;
+                }
+                int toDelete = oldText.length() - common;
+                if (toDelete > 0) {
+                    mInputCallbacks.handleDeleteSurroundingText(toDelete, 0);
+                }
+                if (common < newText.length()) {
+                    mInputCallbacks.handleCommitText(newText.substring(common));
+                }
+            }
+
+            private void trimBufferIfNeeded() {
+                android.text.Editable ed = getEditable();
+                if (ed != null && ed.length() > 128) {
+                    ed.delete(0, ed.length() - 64);
+                    android.text.Selection.setSelection(ed, ed.length());
+                }
+            }
+
+            @Override
+            public android.view.inputmethod.ExtractedText getExtractedText(
+                    android.view.inputmethod.ExtractedTextRequest request, int flags) {
+                android.view.inputmethod.ExtractedText et = new android.view.inputmethod.ExtractedText();
+                android.text.Editable ed = getEditable();
+                if (ed != null) {
+                    et.text = ed.toString();
+                    et.startOffset = 0;
+                    et.partialStartOffset = -1;
+                    et.partialEndOffset = -1;
+                    int selStart = android.text.Selection.getSelectionStart(ed);
+                    int selEnd = android.text.Selection.getSelectionEnd(ed);
+                    et.selectionStart = selStart >= 0 ? selStart : ed.length();
+                    et.selectionEnd = selEnd >= 0 ? selEnd : ed.length();
+                } else {
+                    et.text = "";
+                    et.startOffset = 0;
+                    et.selectionStart = 0;
+                    et.selectionEnd = 0;
+                }
+                return et;
+            }
+
+            @Override
+            public boolean setComposingText(CharSequence text, int newCursorPosition) {
+                String next = text != null ? text.toString() : "";
+                sendDiff(composingText, next);
+                composingText = next;
+                boolean res = super.setComposingText(text, newCursorPosition);
+                trimBufferIfNeeded();
+                return res;
+            }
+
+            @Override
+            public boolean finishComposingText() {
+                composingText = "";
+                return super.finishComposingText();
+            }
+
             @Override
             public boolean commitText(CharSequence text, int newCursorPosition) {
-                return mInputCallbacks != null && mInputCallbacks.handleCommitText(text) || super.commitText(text, newCursorPosition);
+                String next = text != null ? text.toString() : "";
+                if (!composingText.isEmpty()) {
+                    sendDiff(composingText, next);
+                    composingText = "";
+                } else if (mInputCallbacks != null && !next.isEmpty()) {
+                    mInputCallbacks.handleCommitText(next);
+                }
+                boolean res = super.commitText(text, newCursorPosition);
+                trimBufferIfNeeded();
+                return res;
             }
+
             @Override
             public boolean deleteSurroundingText(int beforeLength, int afterLength) {
-                return mInputCallbacks != null && mInputCallbacks.handleDeleteSurroundingText(beforeLength, afterLength) || super.deleteSurroundingText(beforeLength, afterLength);
+                if (!composingText.isEmpty() && beforeLength > 0) {
+                    int keep = Math.max(0, composingText.length() - beforeLength);
+                    composingText = composingText.substring(0, keep);
+                }
+                if (mInputCallbacks != null) {
+                    mInputCallbacks.handleDeleteSurroundingText(beforeLength, afterLength);
+                }
+                return super.deleteSurroundingText(beforeLength, afterLength);
             }
         };
     }
