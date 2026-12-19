@@ -35,13 +35,29 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" --install "ndk;${NDK_VERSION}"
 
-      - name: Build release APK (unsigned)
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Build signed release APK
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleNonRoot_gameRelease --stacktrace
 
-      - name: Upload arm64-v8a APK artifact
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Upload signed arm64-v8a APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: super-artemis-arm64-release-unsigned
+          name: super-artemis-arm64-release-signed
           path: app/build/outputs/apk/nonRoot_game/release/*arm64-v8a*.apk
