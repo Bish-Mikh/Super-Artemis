@@ -698,7 +698,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                         .generateCertificate(new ByteArrayInputStream(derCertData));
 
                 httpConn = new NvHTTP(new ComputerDetails.AddressTuple(host, port), httpsPort, uniqueId, serverCert, PlatformBinding.getCryptoProvider(this));
-                usbForwardingManager = new UsbForwardingManager(this, httpConn, host, serverCert, PlatformBinding.getCryptoProvider(this));
+                usbForwardingManager = UsbForwardingManager.acquire(this, httpConn, host, serverCert, PlatformBinding.getCryptoProvider(this));
                 com.limelight.usb.ShareToPcActivity.saveLastHost(this, host);
                 final boolean clientFileShareEnabled = (prefConfig == null || prefConfig.enableFileSharing);
                 if (clientFileShareEnabled) {
@@ -1946,7 +1946,13 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             new Thread(() -> ClipboardBridgeClient.unregisterClient(hUnreg), "SuperArtemis-Unreg").start();
         }
         if (usbForwardingManager != null) {
-            usbForwardingManager.shutdown();
+            if (quitOnStop) {
+                UsbForwardingManager.shutdownShared();
+            } else {
+                // Keep forwarded USB devices alive across temporary stream disconnects;
+                // only detach when the session is explicitly quit.
+                usbForwardingManager.dismissDialog();
+            }
             usbForwardingManager = null;
         }
         if (callModeWatcher != null) {
@@ -4508,6 +4514,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
                 public void run() {
                     conn.stop();
                     if (httpConn != null && quitOnStop) {
+                        UsbForwardingManager.shutdownShared();
                         try {
                             sleep(1000);
                             httpConn.quitApp();

@@ -38,12 +38,14 @@ import java.util.concurrent.Executors;
 public final class UsbForwardingManager implements UsbIpDeviceSession.Listener {
     private static final String ACTION_USB_PERMISSION = "com.limelight.usb.USB_FORWARDING_PERMISSION";
 
+    private static UsbForwardingManager sharedInstance;
+
     private final Context appContext;
     private final UsbManager usbManager;
-    private final NvHTTP nvHttp;
+    private volatile NvHTTP nvHttp;
     private final String host;
-    private final X509Certificate serverCert;
-    private final LimelightCryptoProvider cryptoProvider;
+    private volatile X509Certificate serverCert;
+    private volatile LimelightCryptoProvider cryptoProvider;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService executor = Executors.newCachedThreadPool();
 
@@ -80,6 +82,48 @@ public final class UsbForwardingManager implements UsbIpDeviceSession.Listener {
             }
         }
     };
+
+    public static synchronized UsbForwardingManager acquire(
+            Context context, NvHTTP nvHttp, String host,
+            X509Certificate serverCert, LimelightCryptoProvider cryptoProvider) {
+        if (sharedInstance != null && !sharedInstance.shutdownCalled) {
+            if (sharedInstance.host != null && sharedInstance.host.equals(host)) {
+                sharedInstance.updateConnection(nvHttp, serverCert, cryptoProvider);
+                return sharedInstance;
+            }
+            UsbForwardingManager prev = sharedInstance;
+            sharedInstance = null;
+            prev.shutdown();
+        }
+        sharedInstance = new UsbForwardingManager(context, nvHttp, host, serverCert, cryptoProvider);
+        return sharedInstance;
+    }
+
+    public static synchronized void shutdownShared() {
+        if (sharedInstance != null) {
+            UsbForwardingManager inst = sharedInstance;
+            sharedInstance = null;
+            inst.shutdown();
+        }
+    }
+
+    private void updateConnection(NvHTTP nvHttp, X509Certificate serverCert, LimelightCryptoProvider cryptoProvider) {
+        this.nvHttp = nvHttp;
+        this.serverCert = serverCert;
+        this.cryptoProvider = cryptoProvider;
+    }
+
+    public void dismissDialog() {
+        mainHandler.post(() -> {
+            AlertDialog d = activeDialog;
+            activeDialog = null;
+            if (d != null && d.isShowing()) {
+                try {
+                    d.dismiss();
+                } catch (Exception ignored) {}
+            }
+        });
+    }
 
     public UsbForwardingManager(Context context, NvHTTP nvHttp, String host,
                                 X509Certificate serverCert, LimelightCryptoProvider cryptoProvider) {
@@ -118,6 +162,11 @@ public final class UsbForwardingManager implements UsbIpDeviceSession.Listener {
     }
 
     public void shutdown() {
+        synchronized (UsbForwardingManager.class) {
+            if (sharedInstance == this) {
+                sharedInstance = null;
+            }
+        }
         if (shutdownCalled) return;
         shutdownCalled = true;
 

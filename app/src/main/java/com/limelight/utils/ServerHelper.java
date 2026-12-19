@@ -199,6 +199,7 @@ public class ServerHelper {
                 String message;
                 boolean failed = false;
                 try {
+                    com.limelight.usb.UsbForwardingManager.shutdownShared();
                     if (httpConn.quitApp()) {
                         message = parent.getResources().getString(R.string.applist_quit_success) + " " + appName;
                     } else {
