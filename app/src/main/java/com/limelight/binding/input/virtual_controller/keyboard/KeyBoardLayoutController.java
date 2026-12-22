@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
@@ -49,6 +50,11 @@ public class KeyBoardLayoutController {
     private static final int FUNCTION_KEY_COUNT = 12;
     // Above the quick-action bars, which sit at an elevation of 9999 dp
     private static final float ON_TOP_ELEVATION_DP = 10000;
+    private static final float BASE_KEYBOARD_HEIGHT_DP = 200f;
+    private static final float BASE_KEYBOARD_WIDTH_DP = 520f;
+    private static final int BASE_ROW_COUNT = 6;
+    private static final float MIN_TEXT_SCALE = 0.75f;
+    private static final float MAX_TEXT_SCALE = 3.0f;
 
     private final long timerLongClickTimeout = 300;
     private final Context context;
@@ -64,6 +70,8 @@ public class KeyBoardLayoutController {
     private final List<TextView> functionKeys = new ArrayList<>();
     private TextView fnKey;
     private boolean fnActive;
+    private final Map<TextView, Float> baseKeyTextSizes = new HashMap<>();
+    private float basePopupTextSizePx;
 
     static {
         MODIFIER_KEY_CODES.add(KeyEvent.KEYCODE_ALT_LEFT);
@@ -276,6 +284,11 @@ public class KeyBoardLayoutController {
             LinearLayout keyboardRow = (LinearLayout) keyboardView.getChildAt(i);
             for (int j = 0; j < keyboardRow.getChildCount(); j++) {
                 View child = keyboardRow.getChildAt(j);
+                if (child instanceof TextView) {
+                    TextView tv = (TextView) child;
+                    baseKeyTextSizes.put(tv, tv.getTextSize());
+                    tv.setMaxLines(1);
+                }
                 keyboardRow.getChildAt(j).setOnTouchListener(touchListener);
                 String keyTag = (String) child.getTag();
                 if (keyTag.equals("hide") || keyTag.equals(TAG_FN) || keyTag.startsWith(TAG_VK)) {
@@ -386,6 +399,7 @@ public class KeyBoardLayoutController {
         keyPopupText.setBackgroundResource(R.drawable.key_popup_background);
         keyPopupText.setTextColor(Color.WHITE);
         keyPopupText.setTextSize(32);
+        basePopupTextSizePx = keyPopupText.getTextSize();
         keyPopupText.setGravity(Gravity.CENTER);
         keyPopupText.setPadding(24, 16, 24, 16);
 
@@ -506,8 +520,41 @@ public class KeyBoardLayoutController {
 
         // params.leftMargin = 20 + buttonSize;
         // params.topMargin = 15;
+        applyProportionalTextSizes(width, height);
         keyboardView.setAlpha(prefConfig.oscKeyboardOpacity / 100f);
         frame_layout.addView(keyboardView, params);
+    }
+
+    private void applyProportionalTextSizes(int keyboardWidthPx, int keyboardHeightPx) {
+        if (keyboardHeightPx <= 0 || baseKeyTextSizes.isEmpty()) {
+            return;
+        }
+        DisplayMetrics screen = context.getResources().getDisplayMetrics();
+        int effectiveWidthPx = (keyboardWidthPx == ViewGroup.LayoutParams.MATCH_PARENT || keyboardWidthPx <= 0)
+                ? screen.widthPixels
+                : keyboardWidthPx;
+        int rowCount = Math.max(1, keyboardView.getChildCount());
+        float baseRowHeightPx = Math.max(1f, dip2px(context, BASE_KEYBOARD_HEIGHT_DP) / (float) BASE_ROW_COUNT);
+        float actualRowHeightPx = (float) keyboardHeightPx / rowCount;
+        float heightScale = actualRowHeightPx / baseRowHeightPx;
+
+        float baseWidthPx = Math.max(1f, dip2px(context, BASE_KEYBOARD_WIDTH_DP));
+        float widthScale = effectiveWidthPx > 0 ? (float) effectiveWidthPx / baseWidthPx : heightScale;
+
+        float scale = Math.min(heightScale, widthScale);
+        if (scale < MIN_TEXT_SCALE) {
+            scale = MIN_TEXT_SCALE;
+        } else if (scale > MAX_TEXT_SCALE) {
+            scale = MAX_TEXT_SCALE;
+        }
+
+        for (Map.Entry<TextView, Float> entry : baseKeyTextSizes.entrySet()) {
+            entry.getKey().setTextSize(TypedValue.COMPLEX_UNIT_PX, entry.getValue() * scale);
+        }
+        if (keyPopupText != null && basePopupTextSizePx > 0f) {
+            float popupScale = Math.max(1.0f, scale * 0.85f);
+            keyPopupText.setTextSize(TypedValue.COMPLEX_UNIT_PX, basePopupTextSizePx * popupScale);
+        }
     }
 
     public int dip2px(Context context, float dpValue) {
