@@ -16,7 +16,7 @@ jobs:
       NDK_VERSION: 27.0.12077973
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
